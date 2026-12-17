@@ -24,7 +24,7 @@ button:active{transform:scale(.97)}
 .card{background:#151a2c;border:1px solid #242c4a;border-radius:18px;overflow:hidden;animation:pop .35s ease}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 .ph{height:150px;overflow:hidden;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#232c52,#3a2b55);position:relative;cursor:pointer}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.ph img{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
 .badge{position:absolute;top:8px;left:8px;background:#000a;color:#ffd9a0;font-size:12px;padding:4px 9px;border-radius:999px}
 .body{padding:12px}.body b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .meta{color:#9aa3c0;font-size:13px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -45,14 +45,14 @@ dialog input,dialog select,dialog textarea{width:100%;padding:11px;border-radius
 .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.row button{flex:1}.primary{background:#ffb35c;color:#231400}
 .danger{background:#3a1620;color:#ff9aa6}
 .detail-ph{height:230px;border-radius:16px;display:grid;place-items:center;font-size:80px;background:linear-gradient(135deg,#232c52,#3a2b55);overflow:hidden}
-.detail-ph{overflow:hidden}.detail-ph img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.detail-ph{overflow:hidden}.detail-ph img{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #242c4a;font-size:15px}
 .kv span{color:#9aa3c0}.kv b{text-align:right}
 .bars{margin:6px 0 18px}.bar-row{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .bar{height:12px;background:#1c2340;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb35c,#ff7b8a);border-radius:999px}
 h2{font-size:19px;margin:22px 0 8px}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.thumbs img{width:100%;height:96px;object-fit:cover;border-radius:12px;border:2px solid transparent;cursor:pointer}
+.thumbs img{width:100%;height:96px;object-fit:contain;border-radius:12px;border:2px solid transparent;cursor:pointer}
 .thumbs img.sel{border-color:#ffb35c}
 .resume{background:linear-gradient(135deg,#2a2140,#1a2138);border:1px solid #4a3a6b;border-radius:16px;padding:14px;margin:14px 0;cursor:pointer}
 .resume b{color:#ffb35c}
