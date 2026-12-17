@@ -102,6 +102,7 @@ h2{font-size:19px;margin:22px 0 8px}
 <h2 id="formtitle" style="margin-top:0">Ajouter un set</h2>
 <label>Nom du set *</label><input id="fname" placeholder="Ex : Arcanin">
 <label>Numéro de set</label><input id="fnum" inputmode="numeric" placeholder="Ex : 75375">
+<label>Code-barres de la boîte</label><div class="row"><input id="fbarcode" inputmode="numeric" placeholder="Scanne ou tape le code-barres" style="flex:1"><button type="button" id="scan">📷 Scanner</button></div><video id="scanvideo" hidden playsinline style="width:100%;border-radius:12px;margin-top:8px"></video>
 <label>Thème</label><input id="ftheme2" placeholder="Ex : Pokémon, Star Wars, Technic…" list="themes"><datalist id="themes"></datalist>
 <label>Nombre de pièces</label><input id="fpieces" type="number" min="0" inputmode="numeric">
 <label>Statut</label>
@@ -255,7 +256,7 @@ $("fphoto").onchange=e=>{const f=e.target.files[0];if(!f)return;
 $("save").onclick=()=>{
  const name=$("fname").value.trim();if(!name){$("fname").focus();return;}
  const url=$("fphotourl").value.trim();
- const data={name,num:$("fnum").value.trim(),theme:$("ftheme2").value.trim(),
+ const data={name,num:$("fnum").value.trim(),barcode:$("fbarcode").value.trim(),theme:$("ftheme2").value.trim(),
   pieces:+$("fpieces").value||0,status:$("fstatus").value,
   step:+$("fstep").value||0,total:+$("ftotal").value||0,
   note:$("fnote").value.trim(),photo:url||photoData};
@@ -264,6 +265,27 @@ $("save").onclick=()=>{
  else items.push({id:Date.now(),lastSession:Date.now(),...data});
  save();$("form").close();render();
 };
+
+// --- Scan code-barres ------------------------------------------------------
+let scanStream=null,scanTimer=null;
+function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;
+ if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;}
+ const v=$("scanvideo");if(v){v.hidden=true;v.srcObject=null;}}
+$("scan").onclick=async()=>{
+ if(!("BarcodeDetector" in window)){alert("Le scan n'est pas supporté par ce navigateur. Tape le code-barres à la main.");return;}
+ try{
+  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+  const v=$("scanvideo");v.srcObject=scanStream;v.hidden=false;await v.play();
+  const detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128"]});
+  scanTimer=setInterval(async()=>{try{
+   const codes=await detector.detect(v);
+   if(codes.length){$("fbarcode").value=codes[0].rawValue;stopScan();
+    alert("Code-barres lu : "+codes[0].rawValue+"\nPense à écrire aussi le numéro du set (sur la boîte) pour la photo automatique.");}
+  }catch(_){}},400);
+ }catch(_){alert("Caméra inaccessible. Vérifie l'autorisation caméra, ou tape le code à la main.");}
+};
+$("cancel").addEventListener("click",stopScan);
+
 // --- Photo automatique ------------------------------------------------------
 // Pas d'API publique LEGO avec CORS : on utilise les images officielles des sets
 // via leur numéro (Brickset / Rebrickable), affichées directement dans l'appli.
