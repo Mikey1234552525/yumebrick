@@ -1,0 +1,352 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>YumeBrick — mes constructions LEGO</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0e17">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0e17;color:#f2f4ff}
+header{padding:22px 18px 6px;max-width:980px;margin:auto}
+h1{margin:0;font-size:32px}h1 span{color:#ffb35c}.sub{color:#9aa3c0;margin-top:4px}
+main{max-width:980px;margin:auto;padding:12px 18px 100px}
+.note{background:#1a2138;border-radius:14px;padding:12px 14px;color:#c6cdea;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#151a2c;border:1px solid #242c4a;border-radius:16px;padding:14px}
+.stat b{font-size:21px;display:block}.stat small{color:#9aa3c0}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:10px 16px;background:#1c2340;color:#dfe5ff;font-weight:600;cursor:pointer;font-size:15px}
+button.on{background:#ffb35c;color:#231400}
+button:active{transform:scale(.97)}
+.tools{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.tools input,.tools select{flex:1;min-width:130px;padding:11px 14px;border-radius:999px;border:1px solid #2c3763;background:#0e1324;color:#fff;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:#151a2c;border:1px solid #242c4a;border-radius:18px;overflow:hidden;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.ph{height:150px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#232c52,#3a2b55);position:relative;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:8px;left:8px;background:#000a;color:#ffd9a0;font-size:12px;padding:4px 9px;border-radius:999px}
+.body{padding:12px}.body b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.meta{color:#9aa3c0;font-size:13px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar{height:12px;background:#1c2340;border-radius:999px;overflow:hidden;margin:9px 0 5px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb35c,#ff7b8a);border-radius:999px;transition:width .3s}
+.prow{display:flex;justify-content:space-between;font-size:13px;color:#c6cdea}
+.stepper{display:flex;align-items:center;gap:8px;margin-top:10px}
+.stepper button{width:44px;height:44px;padding:0;font-size:20px;flex:none}
+.stepper .cur{flex:1;text-align:center;background:#0e1324;border:1px solid #2c3763;border-radius:12px;padding:9px 4px;font-size:14px;cursor:pointer}
+.stepper .cur b{color:#ffb35c;font-size:17px}
+.lastnote{font-size:13px;color:#9aa3c0;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{border:1.5px dashed #333e68;border-radius:18px;padding:34px 18px;text-align:center;color:#9aa3c0}
+.fab{position:fixed;right:18px;bottom:18px;background:#ffb35c;color:#231400;font-size:16px;padding:15px 20px;box-shadow:0 10px 30px #0008;z-index:5}
+dialog{background:#151a2c;color:#f2f4ff;border:1px solid #2c3763;border-radius:20px;width:min(94vw,460px);padding:20px;max-height:92vh;overflow:auto}
+dialog::backdrop{background:#000a}
+label{display:block;font-size:13px;color:#9aa3c0;margin:12px 0 5px}
+dialog input,dialog select,dialog textarea{width:100%;padding:11px;border-radius:12px;border:1px solid #2c3763;background:#0e1324;color:#fff;font-size:16px;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.row button{flex:1}.primary{background:#ffb35c;color:#231400}
+.danger{background:#3a1620;color:#ff9aa6}
+.detail-ph{height:230px;border-radius:16px;display:grid;place-items:center;font-size:80px;background:linear-gradient(135deg,#232c52,#3a2b55);overflow:hidden}
+.detail-ph img{width:100%;height:100%;object-fit:cover}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #242c4a;font-size:15px}
+.kv span{color:#9aa3c0}.kv b{text-align:right}
+.bars{margin:6px 0 18px}.bar-row{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:12px;background:#1c2340;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb35c,#ff7b8a);border-radius:999px}
+h2{font-size:19px;margin:22px 0 8px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.thumbs img{width:100%;height:96px;object-fit:cover;border-radius:12px;border:2px solid transparent;cursor:pointer}
+.thumbs img.sel{border-color:#ffb35c}
+.resume{background:linear-gradient(135deg,#2a2140,#1a2138);border:1px solid #4a3a6b;border-radius:16px;padding:14px;margin:14px 0;cursor:pointer}
+.resume b{color:#ffb35c}
+</style></head><body>
+<header><h1>Yume<span>Brick</span></h1><div class="sub">Tes constructions LEGO, là où tu t'es arrêté</div></header>
+<main>
+<div class="note">🧱 Note ton étape en cours, ferme l'appli, et reprends exactement où tu t'étais arrêté, même des semaines plus tard.</div>
+<div class="tools" style="margin-top:12px">
+<button id="export">⬇️ Exporter</button>
+<button id="importbtn">⬆️ Importer</button>
+<input id="importfile" type="file" accept="application/json" hidden>
+</div>
+<div id="resume"></div>
+<div class="stats">
+<div class="stat"><b id="nencours">0</b><small>en cours</small></div>
+<div class="stat"><b id="nfinis">0</b><small>terminés</small></div>
+<div class="stat"><b id="npieces">0</b><small>pièces au total</small></div>
+<div class="stat"><b id="nrestant">0</b><small>pages restantes</small></div>
+</div>
+<div class="tabs">
+<button class="on" data-t="encours">🔨 En cours</button>
+<button data-t="fini">✅ Terminés</button>
+<button data-t="wish">⭐ Wishlist</button>
+<button data-t="stats">📊 Stats</button>
+</div>
+<div class="tools" id="tools">
+<input id="q" type="search" placeholder="🔍 Rechercher un set, un numéro…">
+<select id="ftheme"><option value="">Tous les thèmes</option></select>
+<select id="sort">
+<option value="recent">Repris récemment</option>
+<option value="name">Nom A→Z</option>
+<option value="progress">Avancement ↓</option>
+<option value="pieces">Pièces ↓</option>
+</select>
+</div>
+<div id="grid" class="grid"></div>
+<div id="empty" class="empty" hidden>🧱 Rien ici pour l'instant.<br>Appuie sur <b>+ Ajouter un set</b> pour commencer.</div>
+<div id="statspanel" hidden>
+<h2>Sets par thème</h2><div class="bars" id="bars"></div>
+<h2>Plus gros sets</h2><div id="top"></div>
+<h2>Avancement global</h2><div id="global"></div>
+</div>
+</main>
+<button class="fab" id="add">+ Ajouter un set</button>
+
+<dialog id="form">
+<h2 id="formtitle" style="margin-top:0">Ajouter un set</h2>
+<label>Nom du set *</label><input id="fname" placeholder="Ex : Arcanin">
+<label>Numéro de set</label><input id="fnum" inputmode="numeric" placeholder="Ex : 75375">
+<label>Thème</label><input id="ftheme2" placeholder="Ex : Pokémon, Star Wars, Technic…" list="themes"><datalist id="themes"></datalist>
+<label>Nombre de pièces</label><input id="fpieces" type="number" min="0" inputmode="numeric">
+<label>Statut</label>
+<select id="fstatus"><option value="encours">🔨 En cours de construction</option><option value="fini">✅ Terminé</option><option value="wish">⭐ Wishlist</option></select>
+<label>Page / étape actuelle</label><input id="fstep" type="number" min="0" inputmode="numeric" placeholder="Ex : 18">
+<label>Page / étape totale (fin du livret)</label><input id="ftotal" type="number" min="0" inputmode="numeric" placeholder="Ex : 120">
+<label>Note de reprise</label><textarea id="fnote" rows="2" placeholder="Je me suis arrêté ici parce que… / sac n°3 à ouvrir…"></textarea>
+<label>Photo (fichier)</label><input id="fphoto" type="file" accept="image/*">
+<label>…ou URL de la photo</label><input id="fphotourl" type="url" placeholder="https://…">
+<div class="row" style="margin-top:10px"><button type="button" id="findphoto">🔍 Chercher une photo</button></div>
+<div class="thumbs" id="thumbs"></div>
+<div class="row"><button id="cancel">Annuler</button><button class="primary" id="save">Enregistrer</button></div>
+</dialog>
+
+<dialog id="detail">
+<div class="detail-ph" id="dph"></div>
+<h2 id="dname"></h2>
+<div id="dkv"></div>
+<div id="dprogress"></div>
+<label>Note de reprise</label><textarea id="dnote" rows="2" placeholder="Je me suis arrêté ici parce que…"></textarea>
+<div class="row"><button id="dfinish" class="primary">✅ Marquer terminé</button></div>
+<div class="row"><button id="dedit">Modifier</button><button class="danger" id="ddel">Supprimer</button></div>
+<div class="row"><button id="dclose">Fermer</button></div>
+</dialog>
+
+<script>
+const KEY="yumebrick-v1";
+let items=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(items))items=[];}catch(_){items=[];}
+let tab="encours",editing=null,current=null,photoData=null;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(items));}
+function pct(i){return i.total>0?Math.min(100,Math.round((i.step||0)/i.total*100)):(i.status==="fini"?100:0);}
+function fmtDate(ts){
+ if(!ts)return "—";
+ const d=new Date(ts),now=new Date();
+ const sameDay=d.toDateString()===now.toDateString();
+ const yest=new Date(now-864e5).toDateString()===d.toDateString();
+ const h=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ if(sameDay)return "aujourd'hui à "+h;
+ if(yest)return "hier à "+h;
+ return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"});
+}
+function touch(i){i.lastSession=Date.now();}
+function bump(id,delta){
+ const i=items.find(x=>x.id===id);if(!i)return;
+ i.step=Math.max(0,(+i.step||0)+delta);
+ if(i.total>0)i.step=Math.min(i.step,i.total);
+ if(i.status==="wish")i.status="encours";
+ if(i.total>0&&i.step>=i.total)i.status="fini";
+ touch(i);save();render();
+ if(current&&current.id===id)fillDetail();
+}
+function setStep(id){
+ const i=items.find(x=>x.id===id);if(!i)return;
+ const v=prompt("Tu t'es arrêté à quelle page / étape ?"+(i.total?" (sur "+i.total+")":""),i.step||0);
+ if(v===null)return;
+ const n=parseInt(v,10);if(isNaN(n)||n<0)return;
+ i.step=i.total>0?Math.min(n,i.total):n;
+ if(i.status==="wish")i.status="encours";
+ if(i.total>0&&i.step>=i.total)i.status="fini";
+ touch(i);save();render();
+ if(current&&current.id===id)fillDetail();
+}
+function render(){
+ const encours=items.filter(i=>i.status==="encours");
+ const finis=items.filter(i=>i.status==="fini");
+ $("nencours").textContent=encours.length;
+ $("nfinis").textContent=finis.length;
+ $("npieces").textContent=items.filter(i=>i.status!=="wish")
+   .reduce((s,i)=>s+(+i.pieces||0),0).toLocaleString("fr-FR");
+ $("nrestant").textContent=encours.reduce((s,i)=>s+Math.max(0,(+i.total||0)-(+i.step||0)),0);
+ // Reprise : le set en cours touché le plus récemment
+ const last=[...encours].sort((a,b)=>(b.lastSession||0)-(a.lastSession||0))[0];
+ $("resume").innerHTML=last?`<div class="resume" onclick="openDetail(${last.id})">
+   ▶️ <b>Reprendre ${esc(last.name)}</b> — page ${last.step||0}${last.total?" / "+last.total:""} (${pct(last)} %)
+   <div class="meta">Dernière session : ${fmtDate(last.lastSession)}${last.note?" • "+esc(last.note):""}</div></div>`:"";
+ const themes=[...new Set(items.map(i=>i.theme).filter(Boolean))].sort();
+ const curTheme=$("ftheme").value;
+ $("ftheme").innerHTML='<option value="">Tous les thèmes</option>'
+   +themes.map(t=>`<option ${t===curTheme?"selected":""}>${esc(t)}</option>`).join("");
+ $("themes").innerHTML=themes.map(t=>`<option value="${esc(t)}">`).join("");
+ const isStats=tab==="stats";
+ $("tools").style.display=isStats?"none":"flex";
+ $("statspanel").hidden=!isStats;$("grid").style.display=isStats?"none":"grid";
+ if(isStats){renderStats();$("empty").hidden=true;return;}
+ const q=$("q").value.toLowerCase(),ft=$("ftheme").value;
+ let list=items.filter(i=>i.status===tab)
+   .filter(i=>!ft||i.theme===ft)
+   .filter(i=>!q||(i.name+" "+(i.num||"")+" "+(i.theme||"")).toLowerCase().includes(q));
+ const sort=$("sort").value;
+ if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+ if(sort==="progress")list.sort((a,b)=>pct(b)-pct(a));
+ if(sort==="pieces")list.sort((a,b)=>(b.pieces||0)-(a.pieces||0));
+ if(sort==="recent")list.sort((a,b)=>(b.lastSession||b.id)-(a.lastSession||a.id));
+ $("grid").innerHTML=list.map(i=>`
+  <div class="card">
+   <div class="ph" onclick="openDetail(${i.id})">${i.photo?`<img src="${esc(i.photo)}" onerror="this.remove()">`:"🧱"}
+   ${i.num?`<span class="badge">n° ${esc(i.num)}</span>`:""}</div>
+   <div class="body"><b onclick="openDetail(${i.id})">${esc(i.name)}</b>
+   <div class="meta">${[i.theme,i.pieces?i.pieces.toLocaleString("fr-FR")+" pièces":""].filter(Boolean).join(" • ")||"—"}</div>
+   ${i.status!=="wish"?`<div class="pbar"><i style="width:${pct(i)}%"></i></div>
+   <div class="prow"><span>Page ${i.step||0}${i.total?" / "+i.total:""}</span><b>${pct(i)} %</b></div>`:""}
+   ${i.status==="encours"?`<div class="stepper">
+     <button onclick="bump(${i.id},-1)" aria-label="Page précédente">−</button>
+     <div class="cur" onclick="setStep(${i.id})">étape <b>${i.step||0}</b></div>
+     <button onclick="bump(${i.id},1)" aria-label="Page suivante">+</button>
+   </div>
+   <div class="meta" style="margin-top:8px">Dernière session : ${fmtDate(i.lastSession)}</div>`:""}
+   ${i.note?`<div class="lastnote">📝 ${esc(i.note)}</div>`:""}
+   </div></div>`).join("");
+ $("empty").hidden=list.length>0;
+}
+function renderStats(){
+ const by={};items.forEach(i=>{const t=i.theme||"Sans thème";by[t]=(by[t]||0)+1;});
+ const max=Math.max(1,...Object.values(by));
+ $("bars").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([t,n])=>
+  `<div class="bar-row"><span>${esc(t)}</span><div class="bar"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`).join("")
+  ||'<div class="empty">Ajoute des sets pour voir tes stats.</div>';
+ $("top").innerHTML=[...items].sort((a,b)=>(b.pieces||0)-(a.pieces||0)).slice(0,5).map((i,x)=>
+  `<div class="kv"><span>${x+1}. ${esc(i.name)}</span><b>${(+i.pieces||0).toLocaleString("fr-FR")} pièces</b></div>`).join("")
+  ||'<div class="empty">Aucun set pour l\'instant.</div>';
+ const tot=items.reduce((s,i)=>s+(+i.total||0),0);
+ const done=items.reduce((s,i)=>s+Math.min(+i.step||0,+i.total||0),0);
+ $("global").innerHTML=tot>0
+  ?`<div class="pbar"><i style="width:${Math.round(done/tot*100)}%"></i></div>
+    <div class="prow"><span>${done} pages faites sur ${tot}</span><b>${Math.round(done/tot*100)} %</b></div>`
+  :'<div class="empty">Renseigne la page totale de tes sets pour suivre ton avancement global.</div>';
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");tab=b.dataset.t;render();});
+["q","ftheme","sort"].forEach(id=>$(id).addEventListener("input",render));
+function openForm(item){
+ editing=item?item.id:null;photoData=item?item.photo||null:null;
+ $("formtitle").textContent=item?"Modifier le set":"Ajouter un set";
+ $("fname").value=item?.name||"";$("fnum").value=item?.num||"";
+ $("ftheme2").value=item?.theme||"";$("fpieces").value=item?.pieces||"";
+ $("fstatus").value=item?.status||(tab==="stats"?"encours":tab);
+ $("fstep").value=item?.step??"";$("ftotal").value=item?.total??"";
+ $("fnote").value=item?.note||"";
+ $("fphoto").value="";$("fphotourl").value=item&&item.photo&&!item.photo.startsWith("data:")?item.photo:"";
+ $("thumbs").innerHTML="";
+ $("form").showModal();
+}
+$("add").onclick=()=>openForm(null);
+$("cancel").onclick=()=>$("form").close();
+$("fphoto").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{photoData=r.result;$("fphotourl").value="";};r.readAsDataURL(f);};
+$("save").onclick=()=>{
+ const name=$("fname").value.trim();if(!name){$("fname").focus();return;}
+ const url=$("fphotourl").value.trim();
+ const data={name,num:$("fnum").value.trim(),theme:$("ftheme2").value.trim(),
+  pieces:+$("fpieces").value||0,status:$("fstatus").value,
+  step:+$("fstep").value||0,total:+$("ftotal").value||0,
+  note:$("fnote").value.trim(),photo:url||photoData};
+ if(data.total>0&&data.step>=data.total&&data.status==="encours")data.status="fini";
+ if(editing){const i=items.find(x=>x.id===editing);Object.assign(i,data);touch(i);}
+ else items.push({id:Date.now(),lastSession:Date.now(),...data});
+ save();$("form").close();render();
+};
+// --- Photo automatique ------------------------------------------------------
+// Pas d'API publique LEGO avec CORS : on utilise les images officielles des sets
+// via leur numéro (Brickset / Rebrickable), affichées directement dans l'appli.
+// Aucune redirection surprise : la recherche web n'est qu'un bouton explicite.
+$("findphoto").onclick=()=>{
+ const num=$("fnum").value.trim().replace(/[^0-9a-z-]/gi,"");
+ const name=$("fname").value.trim();
+ if(!num){
+  $("thumbs").innerHTML='<span style="color:#9aa3c0;font-size:14px">Écris d\'abord le numéro du set (sur la boîte) pour retrouver sa photo officielle.'
+   +(name?' <button type="button" id="websearch" style="margin-top:8px">Chercher « '+esc(name)+' LEGO » sur le web</button>':"")+'</span>';
+  const b=$("websearch");
+  if(b)b.onclick=()=>window.open("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(name+" LEGO set"),"_blank");
+  return;
+ }
+ const base=num.includes("-")?num:num+"-1";
+ const candidates=[
+  "https://images.brickset.com/sets/images/"+base+".jpg",
+  "https://cdn.rebrickable.com/media/sets/"+base+".jpg",
+  "https://images.brickset.com/sets/images/"+num+".jpg"
+ ];
+ $("thumbs").innerHTML='<span style="color:#9aa3c0;font-size:14px">Recherche de la photo du set n° '+esc(num)+'…</span>';
+ let loaded=0;
+ const imgs=candidates.map(u=>{
+  const img=new Image();
+  img.src=u;img.dataset.url=u;img.alt="";
+  img.onload=()=>{loaded++;if(loaded===1)$("thumbs").innerHTML="";
+    $("thumbs").appendChild(img);};
+  img.onerror=()=>{img.remove();
+    if(!$("thumbs").querySelector("img")&&loaded===0)
+     $("thumbs").innerHTML='<span style="color:#9aa3c0;font-size:14px">Photo introuvable pour le n° '+esc(num)+'. Vérifie le numéro, ou ajoute ta propre photo.</span>';};
+  img.onclick=()=>{$("thumbs").querySelectorAll("img").forEach(x=>x.classList.remove("sel"));
+    img.classList.add("sel");photoData=img.dataset.url;$("fphotourl").value=img.dataset.url;};
+  return img;
+ });
+};
+function openDetail(id){
+ current=items.find(i=>i.id===id);if(!current)return;
+ fillDetail();$("detail").showModal();
+}
+function fillDetail(){
+ const i=current;if(!i)return;
+ $("dph").innerHTML=i.photo?`<img src="${esc(i.photo)}" onerror="this.remove()">`:"🧱";
+ $("dname").textContent=i.name;
+ const rows=[["Numéro de set",i.num||"—"],["Thème",i.theme||"—"],
+  ["Pièces",i.pieces?(+i.pieces).toLocaleString("fr-FR"):"—"],
+  ["Statut",{encours:"🔨 En cours",fini:"✅ Terminé",wish:"⭐ Wishlist"}[i.status]],
+  ["Dernière session",fmtDate(i.lastSession)]];
+ $("dkv").innerHTML=rows.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
+ $("dprogress").innerHTML=i.status==="wish"?"":`
+  <div class="pbar" style="margin-top:14px"><i style="width:${pct(i)}%"></i></div>
+  <div class="prow"><span>Page ${i.step||0}${i.total?" / "+i.total:""}</span><b>${pct(i)} %</b></div>
+  <div class="stepper">
+   <button onclick="bump(${i.id},-1)" aria-label="Page précédente">−</button>
+   <div class="cur" onclick="setStep(${i.id})">étape <b>${i.step||0}</b></div>
+   <button onclick="bump(${i.id},1)" aria-label="Page suivante">+</button>
+  </div>`;
+ $("dnote").value=i.note||"";
+ $("dfinish").style.display=i.status==="fini"?"none":"";
+}
+$("dnote").addEventListener("change",()=>{
+ if(!current)return;
+ current.note=$("dnote").value.trim();touch(current);save();render();
+});
+$("dfinish").onclick=()=>{
+ if(!current)return;
+ current.status="fini";
+ if(current.total>0)current.step=current.total;
+ touch(current);save();render();fillDetail();
+};
+$("dclose").onclick=()=>$("detail").close();
+$("dedit").onclick=()=>{$("detail").close();openForm(current);};
+$("ddel").onclick=()=>{if(confirm("Supprimer "+current.name+" ?")){
+ items=items.filter(i=>i.id!==current.id);save();$("detail").close();render();}};
+$("export").onclick=()=>{
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:"application/json"}));
+ a.download="yumebrick-sets.json";a.click();};
+$("importbtn").onclick=()=>$("importfile").click();
+$("importfile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{try{const data=JSON.parse(t);
+  if(Array.isArray(data)){items=data;save();render();alert("Sets importés : "+items.length);}
+  else alert("Fichier illisible.");
+ }catch(_){alert("Fichier illisible.");}});};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+</script></body></html>
