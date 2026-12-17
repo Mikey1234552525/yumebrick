@@ -61,7 +61,7 @@ h2{font-size:19px;margin:22px 0 8px}
 <main>
 <div class="note">🧱 Note ton étape en cours, ferme l'appli, et reprends exactement où tu t'étais arrêté, même des semaines plus tard.</div>
 <div class="tools" style="margin-top:12px">
-<button id="export">⬇️ Exporter</button>
+<button id="export">⬇️ Exporter</button><button id="bricksetkey">🔑 Clé Brickset</button>
 <button id="importbtn">⬆️ Importer</button>
 <input id="importfile" type="file" accept="application/json" hidden>
 </div>
@@ -266,6 +266,35 @@ $("save").onclick=()=>{
  save();$("form").close();render();
 };
 
+
+// --- Brickset : code-barres -> infos du set --------------------------------
+async function bricksetLookup(barcode){
+ const key=localStorage.getItem("yumebrick-brickset-key");
+ if(!key)return false;
+ try{
+  const params=JSON.stringify({barcode});
+  const r=await fetch("https://brickset.com/api/v3.asmx/getSets?apiKey="+encodeURIComponent(key)
+   +"&userHash=&params="+encodeURIComponent(params));
+  const data=await r.json();
+  const set=data.sets&&data.sets[0];
+  if(!set)return false;
+  $("fname").value=set.name||$("fname").value;
+  $("fnum").value=set.number||"";
+  $("ftheme2").value=set.theme||"";
+  $("fpieces").value=set.pieces||"";
+  if(set.image&&set.image.imageURL){photoData=set.image.imageURL;$("fphotourl").value=set.image.imageURL;}
+  alert("Set trouvé : "+(set.number||"")+" "+(set.name||"")+" — infos remplies automatiquement.");
+  return true;
+ }catch(_){return false;}
+}
+$("bricksetkey").onclick=()=>{
+ const current=localStorage.getItem("yumebrick-brickset-key")||"";
+ const key=prompt("Colle ta clé API Brickset (gratuite sur brickset.com/tools/webservices). Elle reste sur ton appareil.",current);
+ if(key===null)return;
+ if(key.trim()){localStorage.setItem("yumebrick-brickset-key",key.trim());alert("Clé enregistrée sur cet appareil. Scanne un code-barres pour tester.");}
+ else localStorage.removeItem("yumebrick-brickset-key");
+};
+
 // --- Scan code-barres ------------------------------------------------------
 let scanStream=null,scanTimer=null;
 function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;
@@ -280,7 +309,8 @@ $("scan").onclick=async()=>{
   scanTimer=setInterval(async()=>{try{
    const codes=await detector.detect(v);
    if(codes.length){$("fbarcode").value=codes[0].rawValue;stopScan();
-    alert("Code-barres lu : "+codes[0].rawValue+"\nPense à écrire aussi le numéro du set (sur la boîte) pour la photo automatique.");}
+    if(!await bricksetLookup(codes[0].rawValue))
+     alert("Code-barres lu : "+codes[0].rawValue+"\nAjoute ta clé Brickset (bouton 🔑 en haut) pour remplir les infos automatiquement.");}
   }catch(_){}},400);
  }catch(_){alert("Caméra inaccessible. Vérifie l'autorisation caméra, ou tape le code à la main.");}
 };
