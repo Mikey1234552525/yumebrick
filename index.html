@@ -88,6 +88,7 @@ h2{font-size:20px;margin:22px 0 8px;font-weight:900}
 <div class="stat"><b id="nrestant">0</b><small>pages restantes</small></div>
 </div>
 <div class="tabs">
+<button data-t="tout">🧱 Tout</button>
 <button class="on" data-t="encours">🔨 En cours</button>
 <button data-t="fini">✅ Terminés</button>
 <button data-t="wish">⭐ Wishlist</button>
@@ -206,7 +207,7 @@ function render(){
  $("statspanel").hidden=!isStats;$("grid").style.display=isStats?"none":"grid";
  if(isStats){renderStats();$("empty").hidden=true;return;}
  const q=$("q").value.toLowerCase(),ft=$("ftheme").value;
- let list=items.filter(i=>i.status===tab)
+ let list=items.filter(i=>tab==="tout"||i.status===tab)
    .filter(i=>!ft||i.theme===ft)
    .filter(i=>!q||(i.name+" "+(i.num||"")+" "+(i.theme||"")).toLowerCase().includes(q));
  const sort=$("sort").value;
@@ -257,7 +258,7 @@ function openForm(item){
  $("formtitle").textContent=item?"Modifier le set":"Ajouter un set";
  $("fname").value=item?.name||"";$("fnum").value=item?.num||"";$("fbarcode").value=item?.barcode||"";
  $("ftheme2").value=item?.theme||"";$("fpieces").value=item?.pieces||"";
- $("fstatus").value=item?.status||(tab==="stats"?"encours":tab);
+ $("fstatus").value=item?.status||(tab==="stats"||tab==="tout"?"encours":tab);
  $("fstep").value=item?.step??"";$("ftotal").value=item?.total??"";
  $("fnote").value=item?.note||"";
  $("fphoto").value="";$("fphotourl").value=item&&item.photo&&!item.photo.startsWith("data:")?item.photo:"";
