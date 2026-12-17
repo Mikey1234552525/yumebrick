@@ -240,7 +240,7 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
 function openForm(item){
  editing=item?item.id:null;photoData=item?item.photo||null:null;
  $("formtitle").textContent=item?"Modifier le set":"Ajouter un set";
- $("fname").value=item?.name||"";$("fnum").value=item?.num||"";
+ $("fname").value=item?.name||"";$("fnum").value=item?.num||"";$("fbarcode").value=item?.barcode||"";
  $("ftheme2").value=item?.theme||"";$("fpieces").value=item?.pieces||"";
  $("fstatus").value=item?.status||(tab==="stats"?"encours":tab);
  $("fstep").value=item?.step??"";$("ftotal").value=item?.total??"";
