@@ -78,10 +78,11 @@ h2{font-size:20px;margin:22px 0 8px;font-weight:900}
 .reader-head button{padding:9px 13px;font-size:14px}
 .reader-head button.on{background:#D01012;color:#fff;box-shadow:0 3px 0 #8f0a0c}
 .reader-head a{font-weight:800;color:#1d1d1b;background:#fff;border-radius:12px;padding:9px 13px;text-decoration:none;box-shadow:0 3px 0 #e0d3ae;font-size:14px}
-#readerframe{flex:1;width:100%;border:0;background:#fff}
-.reader-fallback{flex:1;display:grid;place-items:center;padding:24px;text-align:center}
-.reader-fallback .box{background:#fff;border:2px solid #FFC500;border-radius:18px;padding:26px 22px;max-width:440px;box-shadow:0 4px 0 #e8dcc0;font-weight:600;color:#4a4232}
-.reader-fallback a{display:inline-block;margin-top:16px;background:#D01012;color:#fff;font-weight:900;text-decoration:none;padding:14px 20px;border-radius:14px;box-shadow:0 4px 0 #8f0a0c}
+.reader-fallback{flex:1;display:grid;place-items:center;padding:24px;text-align:center;overflow:auto}
+.reader-fallback .box{background:#fff;border:2px solid #FFC500;border-radius:18px;padding:26px 22px;max-width:440px;width:100%;box-shadow:0 4px 0 #e8dcc0;font-weight:600;color:#4a4232}
+.reader-fallback a{display:block;margin-top:14px;background:#D01012;color:#fff;font-weight:900;font-size:17px;text-decoration:none;padding:16px 20px;border-radius:14px;box-shadow:0 4px 0 #8f0a0c}
+.reader-fallback a small{display:block;font-weight:700;font-size:13px;opacity:.85;margin-top:3px}
+.reader-fallback a.alt{background:#0067C0;box-shadow:0 4px 0 #004a8a}
 .reader-note{padding:8px 14px;font-size:13px;color:#6b6250;font-weight:600;text-align:center;background:#FFF6DE}
 
 </style></head><body>
@@ -160,16 +161,11 @@ h2{font-size:20px;margin:22px 0 8px;font-weight:900}
 </dialog>
 
 <div id="reader" role="dialog" aria-label="Manuel de montage">
-<div class="reader-head"><b id="readertitle">📖 Manuel</b><span id="readerbooks"></span>
+<div class="reader-head"><b id="readertitle">📖 Manuel</b>
 <a id="readerlego" href="#" target="_blank" rel="noopener">LEGO.com ↗</a>
 <button id="readerclose">✕ Fermer</button></div>
-<iframe id="readerframe" title="Pages du manuel" allowfullscreen></iframe>
-<div class="reader-fallback" id="readerfallback" hidden><div class="box">
-📖 Le manuel officiel de ce set est sur LEGO.com.<br>
-Ouvre-le, choisis le livret, et fais défiler les pages dans le lecteur PDF de ton téléphone.
-<br><a id="readerfallbacklink" href="#" target="_blank" rel="noopener">Ouvrir le manuel sur LEGO.com</a>
-</div></div>
-<div class="reader-note" id="readernote">Fais glisser pour tourner les pages • pince pour zoomer • si le lecteur ne charge pas, utilise le bouton LEGO.com</div>
+<div class="reader-fallback"><div class="box" id="readerbox"></div></div>
+<div class="reader-note">Le livret s'ouvre en plein écran dans le lecteur PDF de ton téléphone : fais glisser pour tourner les pages, pince pour zoomer.</div>
 </div>
 
 <script>
@@ -433,35 +429,40 @@ $("dfinish").onclick=()=>{
 $("dclose").onclick=()=>$("detail").close();
 
 // --- Manuel de montage -----------------------------------------------------
-// LEGO bloque l'intégration directe de ses PDF (X-Frame-Options: DENY, pas de
-// CORS) et sa page instructions ne peut pas être lue depuis l'appli. Donc :
-// livrets vérifiés à la main ou lien PDF collé par l'utilisateur -> lecteur
-// plein écran (visionneuse PDF, glissement de pages) ; sinon repli propre
+// Vérifié le 19 déc. 2026 sur le CDN LEGO (assets.prod.dbix.i.lego.com) :
+// les PDF répondent en 200 avec Accept-Ranges, mais SANS aucun en-tête CORS
+// (préflight refusé en 403) et avec X-Frame-Options: DENY. Un lecteur PDF
+// dans l'appli (PDF.js en streaming, iframe) est donc impossible, et la
+// visionneuse Google refuse ces livrets trop volumineux (« Impossible de
+// prévisualiser le fichier », vu sur le téléphone). Solution retenue :
+// bouton « Ouvrir le livret » qui ouvre le PDF officiel directement, en
+// plein écran, dans le lecteur PDF natif du téléphone (glissement de
+// pages et zoom natifs, aucun écran d'erreur). Sans livret connu, repli
 // vers la page officielle LEGO des instructions du numéro de set.
 const KNOWN_MANUALS={
  "72160":[
-  {label:"Livret 1/2",url:"https://assets.prod.dbix.i.lego.com/pdf/72160/6662297.pdf"},
-  {label:"Livret 2/2",url:"https://assets.prod.dbix.i.lego.com/pdf/72160/72160_FR_BI_Build_Translate.pdf"}
+  {label:"Livret 1/2",size:"45 Mo",url:"https://assets.prod.dbix.i.lego.com/pdf/72160/6662297.pdf"},
+  {label:"Livret 2/2",size:"45 Mo",url:"https://assets.prod.dbix.i.lego.com/pdf/72160/72160_FR_BI_Build_Translate.pdf"}
  ],
  "10344":[
-  {label:"Livret 1/2",url:"https://assets.prod.dbix.i.lego.com/pdf/10344/6555765.pdf"},
-  {label:"Livret 2/2",url:"https://assets.prod.dbix.i.lego.com/pdf/10344/10344_FR_BI_Info_Booklet.pdf"}
+  {label:"Livret 1/2",size:"10 Mo",url:"https://assets.prod.dbix.i.lego.com/pdf/10344/6555765.pdf"},
+  {label:"Livret 2/2",size:"3 Mo",url:"https://assets.prod.dbix.i.lego.com/pdf/10344/10344_FR_BI_Info_Booklet.pdf"}
  ],
  "77255":[
-  {label:"Manuel",url:"https://assets.prod.dbix.i.lego.com/pdf/77255/6670962.pdf"}
+  {label:"Manuel",size:"32 Mo",url:"https://assets.prod.dbix.i.lego.com/pdf/77255/6670962.pdf"}
  ],
  "76917":[
-  {label:"Manuel",url:"https://assets.prod.dbix.i.lego.com/pdf/76917/6488667.pdf"}
+  {label:"Manuel",size:"21 Mo",url:"https://assets.prod.dbix.i.lego.com/pdf/76917/6488667.pdf"}
  ]
 };
 function legoInstructionsUrl(num){
  return "https://www.lego.com/fr-fr/service/building-instructions/"+encodeURIComponent(num);
 }
-function showBooklet(books,idx){
- $("readerbooks").innerHTML=books.length>1?books.map((b,i)=>
-  `<button class="${i===idx?"on":""}" onclick="showBooklet(window._books,${i})">${esc(b.label)}</button>`).join(" "):"";
- $("readerframe").hidden=false;$("readerfallback").hidden=true;$("readernote").hidden=false;
- $("readerframe").src="https://docs.google.com/viewer?url="+encodeURIComponent(books[idx].url)+"&embedded=true";
+function showBooklets(books,official){
+ $("readerbox").innerHTML=
+  "📖 Manuel officiel LEGO<br>Touche un livret, il s'ouvre en plein écran, pages à faire glisser."+
+  books.map((b,i)=>`<a class="${i?"alt":""}" href="${esc(b.url)}" target="_blank" rel="noopener">📖 Ouvrir ${esc(b.label.toLowerCase())}${b.size?`<small>PDF officiel • ${esc(b.size)}, mieux en Wi-Fi la première fois</small>`:""}</a>`).join("")+
+  (official?`<a class="alt" href="${esc(official)}" target="_blank" rel="noopener">Voir aussi sur LEGO.com ↗</a>`:"");
 }
 $("dmanual").onclick=()=>{
  if(!current)return;
@@ -471,22 +472,18 @@ $("dmanual").onclick=()=>{
   return;
  }
  $("readertitle").textContent="📖 "+current.name+(num?" — n° "+num:"");
- const official=num?legoInstructionsUrl(num):current.manualUrl;
- $("readerlego").href=official;$("readerfallbacklink").href=official;
+ const official=num?legoInstructionsUrl(num):null;
+ $("readerlego").href=official||current.manualUrl;
  const books=current.manualUrl?[{label:"Manuel",url:current.manualUrl}]:(KNOWN_MANUALS[num]||null);
- window._books=books;
  $("reader").classList.add("open");
- if(books)showBooklet(books,0);
+ if(books)showBooklets(books,official);
  else{
-  $("readerbooks").innerHTML="";
-  $("readerframe").hidden=true;$("readerframe").src="about:blank";
-  $("readerfallback").hidden=false;$("readernote").hidden=true;
+  $("readerbox").innerHTML=
+   "📖 Le manuel officiel de ce set est sur LEGO.com.<br>Ouvre-le, choisis le livret, et fais défiler les pages dans le lecteur PDF de ton téléphone."+
+   `<a href="${esc(official)}" target="_blank" rel="noopener">Ouvrir le manuel sur LEGO.com</a>`;
  }
 };
-$("readerclose").onclick=()=>{
- $("reader").classList.remove("open");
- $("readerframe").src="about:blank";
-};
+$("readerclose").onclick=()=>$("reader").classList.remove("open");
 $("dedit").onclick=()=>{$("detail").close();openForm(current);};
 $("ddel").onclick=()=>{if(confirm("Supprimer "+current.name+" ?")){
  items=items.filter(i=>i.id!==current.id);save();$("detail").close();render();}};
